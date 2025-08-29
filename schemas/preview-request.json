@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Preview Request",
+  "description": "Request schema for URL preview extraction",
+  "type": "object",
+  "properties": {
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "The URL to extract preview data from",
+      "minLength": 1
+    },
+    "raw_html": {
+      "type": "string",
+      "description": "Optional raw HTML content to parse instead of fetching the URL",
+      "maxLength": 524288
+    }
+  },
+  "required": ["url"],
+  "additionalProperties": false
+}

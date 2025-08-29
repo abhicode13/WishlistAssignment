@@ -1,0 +1,25 @@
+{
+  "name": "unified-wishlist",
+  "version": "1.0.0",
+  "description": "Unified Wishlist with React Native app and Node.js server",
+  "scripts": {
+    "verify": "npm run typecheck && npm run test:server && npm run test:app",
+    "typecheck": "npm run typecheck:server && npm run typecheck:app",
+    "typecheck:server": "cd server && npm run typecheck",
+    "typecheck:app": "cd app && npm run typecheck",
+    "test:server": "cd server && npm test",
+    "test:app": "cd app && npm test",
+    "dev:server": "cd server && npm run dev",
+    "start:app": "cd app && npm start",
+    "install:all": "npm install && cd server && npm install && cd ../app && npm install",
+    "build": "cd server && npm run build",
+    "clean": "rm -rf node_modules server/node_modules app/node_modules"
+  },
+  "keywords": ["wishlist", "react-native", "expo", "nodejs", "typescript"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  }
+}

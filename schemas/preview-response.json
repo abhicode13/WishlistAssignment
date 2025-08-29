@@ -1,0 +1,53 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Preview Response",
+  "description": "Response schema for URL preview extraction",
+  "type": "object",
+  "properties": {
+    "success": {
+      "type": "boolean",
+      "description": "Whether the preview extraction was successful"
+    },
+    "data": {
+      "type": "object",
+      "description": "Preview data when successful",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "The title of the webpage or product",
+          "minLength": 1
+        },
+        "image": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL of the main image"
+        },
+        "price": {
+          "type": "string",
+          "description": "Price information if available"
+        },
+        "currency": {
+          "type": "string",
+          "description": "Currency code if price is available"
+        },
+        "siteName": {
+          "type": "string",
+          "description": "Name of the website or domain"
+        },
+        "sourceUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "The original URL that was processed"
+        }
+      },
+      "required": ["title", "sourceUrl"],
+      "additionalProperties": false
+    },
+    "error": {
+      "type": "string",
+      "description": "Error message when success is false"
+    }
+  },
+  "required": ["success"],
+  "additionalProperties": false
+}
